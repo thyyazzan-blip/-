@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اللوح نت اللاسلكية</title>
+
+<!-- خط كوفي -->
+<link href="https://fonts.googleapis.com/css2?family=Kufam:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #000000;
+    margin: 0;
+    padding: 0;
+    color: #FFD700;
+}
+.outer-frame { position: relative; margin: 20px; padding: 10px; border-radius: 25px; background-color: #000; border: 2px solid #FFD700; }
+.cable-wire { position: absolute; top: -70px; right: 47%; width: 4px; height: 70px; background: linear-gradient(to top, #FFD700, #B22222); border-radius: 2px; box-shadow: 0 0 10px #FFD700, 0 0 5px #B22222; }
+.cable-head { position: absolute; top: -110px; right: calc(47% - 15px); width: 35px; height: 50px; background: #111; border: 2px solid #FFD700; border-radius: 6px; box-shadow: 0 0 8px #FFD700, 0 0 4px #B22222; }
+.cable-head::before { content: ''; position: absolute; bottom: -8px; left: 5px; width: 25px; height: 8px; background: #FFD700; border-radius: 4px; }
+.glass-container { max-width: 1000px; margin: 0 auto; padding: 30px; border-radius: 20px; background: rgba(255, 215, 0, 0.05); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 32px rgba(255,215,0,0.3); border: 1px solid rgba(255, 215, 0, 0.2); }
+
+h1 { font-family: 'Kufam', sans-serif; font-size: 3em; text-align: center; color: #FFD700; margin-bottom: 25px; display: inline-block; text-shadow: 0 0 5px #FF4500,0 0 10px #FF6347,0 0 20px #FFA500,0 0 30px #FF4500,0 0 40px #FF6347,0 0 50px #FFA500,0 0 60px #FF4500; animation: fire-flicker 1.2s infinite alternate; }
+@keyframes fire-flicker { 0% { text-shadow:0 0 5px #FF4500,0 0 10px #FF6347,0 0 20px #FFA500,0 0 30px #FF4500;} 50% { text-shadow:0 0 10px #FF6347,0 0 15px #FFA500,0 0 25px #FF4500,0 0 35px #FF6347;} 100% { text-shadow:0 0 5px #FFA500,0 0 10px #FF4500,0 0 20px #FF6347,0 0 30px #FFA500;} }
+
+p { text-align: center; font-size: 1.2em; color: #FFD700; margin-bottom: 25px; }
+.slideshow { position: relative; width: 100%; height: 200px; overflow: hidden; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4); }
+.slide-wrapper { display: flex; width: 400%; animation: slide 16s infinite; }
+.slide-wrapper img { width: 100%; height: 200px; object-fit: cover; border-radius: 15px; }
+@keyframes slide { 0% {transform: translateX(0%);} 25% {transform: translateX(-100%);} 50% {transform: translateX(-200%);} 75% {transform: translateX(-300%);} 100% {transform: translateX(0%);} }
+
+.ads-wrapper { overflow: hidden; margin-bottom: 25px; border-radius: 15px; background: rgba(0,0,0,0.1); padding: 10px 0; }
+.ads-section { display: flex; gap: 12px; animation: adsScroll 20s linear infinite; }
+.side-ad { flex: 0 0 120px; height: 80px; background: rgba(255,215,0,0.1); border: 2px solid #FFD700; border-radius: 12px; padding: 3px; text-align: center; color: #FFD700; transition: transform 0.3s, box-shadow 0.3s; display: flex; align-items: center; justify-content: center; flex-direction: column; font-size: 0.8em; }
+.side-ad:hover { transform: scale(1.05); box-shadow: 0 0 10px #FFD700; }
+.side-ad img { width: 100%; height: 50px; border-radius: 6px; margin-bottom: 4px; }
+@keyframes adsScroll { 0% {transform: translateX(0);} 100% {transform: translateX(-50%);} }
+
+.card-wrapper { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+.card-wrapper input[type="text"] { flex: 1; padding: 10px; font-size: 0.95em; background: rgba(255,215,0,0.05); color: #FFD700; border: 1px solid #FFD700; }
+.card-wrapper label { display: flex; align-items: center; font-size: 0.85em; gap: 5px; color: #FFD700; cursor: pointer; }
+.card-wrapper input[type="checkbox"] { transform: scale(0.9); }
+
+input, select, .btn { width: 100%; padding: 12px; margin: 12px 0; border-radius: 10px; border: 1px solid #FFD700; font-size: 1em; background: rgba(255,215,0,0.05); color: #FFD700; }
+input::placeholder { color: #ffcc88; }
+.btn { background: linear-gradient(45deg, #B22222, #FF0000); color: #FFD700; border: none; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+.btn:hover { background: linear-gradient(45deg, #FF0000, #B22222); box-shadow: 0 4px 15px rgba(255, 215, 0, 0.7); }
+
+.links { display: flex; justify-content: center; flex-wrap: wrap; margin-top: 25px; }
+.link { text-decoration: none; margin: 6px 15px; color: #FFD700; font-weight: bold; transition: all 0.3s; }
+.link:hover { color: #B22222; text-shadow: 1px 1px 3px #000; }
+
+@media (max-width: 768px) {
+    .glass-container { padding: 20px; margin: 10px; }
+    .slideshow { height: 150px; }
+    .slide-wrapper img { height: 150px; }
+    .side-ad { flex: 0 0 100px; height: 70px; font-size: 0.75em; }
+    .side-ad img { height: 40px; }
+    .card-wrapper { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+
+<body>
+<div class="outer-frame">
+    <div class="cable-head"></div>
+    <div class="cable-wire"></div>
+
+    <div class="glass-container">
+        <h1 class="neon-fire">اللوح نت اللاسلكية</h1>
+        <p>الأقوى والأسرع في شبكات الإنترنت ⚡</p>
+
+        <div class="slideshow">
+            <div class="slide-wrapper">
+                <img src="images/internet1.gif" alt="GIF1">
+                <img src="images/internet2.gif" alt="GIF2">
+                <img src="images/internet3.gif" alt="GIF3">
+                <img src="images/internet4.gif" alt="GIF4">
+            </div>
+        </div>
+
+        <div class="ads-wrapper">
+            <div class="ads-section">
+                <div class="side-ad"><img src="images/pubg.jpg" alt="بوبجي">بوبجي</div>
+                <div class="side-ad"><img src="images/movies.jpg" alt="أفلام">أفلام</div>
+                <div class="side-ad"><img src="images/anime.jpg" alt="أنمي">أنمي</div>
+                <div class="side-ad"><img src="images/pubg.jpg" alt="بوبجي">بوبجي</div>
+            </div>
+        </div>
+
+        <div class="card-wrapper">
+            <input type="text" id="cardNumber" placeholder="أدخل رقم البطاقة هنا">
+            <label><input type="checkbox" id="saveCard"> حفظ الكرت</label>
+        </div>
+
+        <select id="speed">
+            <option>اختر سرعتك</option>
+            <option>1 ميجا</option>
+            <option>2 ميجا</option>
+            <option>5 ميجا</option>
+            <option>10 ميجا</option>
+        </select>
+
+        <button class="btn" onclick="goToSuccess()">تسجيل الدخول</button>
+
+        <div class="links">
+            <a href="#" class="link">أسعار الكروت</a>
+            <a href="#" class="link">نقاط الوكلاء</a>
+            <a href="#" class="link">إدارة الشبكة</a>
+            <a href="#" class="link">نقاط البيع</a>
+        </div>
+    </div>
+</div>
+
+<script>
+window.onload = function() {
+    const savedCard = localStorage.getItem('savedCard');
+    if(savedCard) {
+        document.getElementById('cardNumber').value = savedCard;
+        document.getElementById('saveCard').checked = true;
+    }
+};
+function goToSuccess() {
+    const cardInput = document.getElementById('cardNumber').value;
+    const saveCard = document.getElementById('saveCard').checked;
+    if(saveCard && cardInput) {
+        localStorage.setItem('savedCard', cardInput);
+    } else {
+        localStorage.removeItem('savedCard');
+    }
+    alert('تم تسجيل الدخول بنجاح! 🚀');
+}
+</script>
+</body>
+</html>
